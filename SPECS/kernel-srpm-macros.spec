@@ -1,6 +1,6 @@
 Name:           kernel-srpm-macros
 Version:        1.0
-Release:        13%{?dist}
+Release:        14%{?dist}
 Summary:        RPM macros that list arches the full kernel is built on
 # This package only exist in Fedora repositories
 # The license is the standard (MIT) specified in
@@ -134,6 +134,10 @@ install -p -m 644 -t "%{buildroot}%{_fileattrsdir}" modalias.attr
 %{rrcdir}/find-provides.d/modalias.prov
 
 %changelog
+* Mon Aug 12 2025 Denys Vlasenko <dvlasenk@redhat.com> - 1.0-14
+- macros.kmp: do not run `rpm -qa`
+Resolves: RHEL-57823
+
 * Mon Jun 12 2023 Eugene Syromiatnikov <esyr@redhat.com> - 1.0-13
 - Handle symvers.xz in kabi.attr (#2209253).
 - Fix indirect __crc_* sumbols parsing in find-provides.ksyms
