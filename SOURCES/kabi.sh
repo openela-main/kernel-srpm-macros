@@ -7,12 +7,13 @@
 
 IFS=$'\n'
 
-for symvers in $(grep -E '(/boot/symvers-.*|/lib/modules/[1-9].*/symvers)\.(gz|xz)') "$@";
+for symvers in $(grep -E '(/boot/symvers-.*|/lib/modules/[1-9].*/symvers)\.(gz|xz|zst)') "$@";
 do
 	cat_prog="cat"
 	case "$symvers" in
 	*.gz) cat_prog="zcat" ;;
 	*.xz) cat_prog="xzcat" ;;
+	*.zst) cat_prog="zstdcat" ;;
 	esac
 
 	# We generate dependencies only for symbols exported by vmlinux itself

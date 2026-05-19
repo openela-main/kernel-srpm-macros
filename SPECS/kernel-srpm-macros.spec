@@ -1,7 +1,7 @@
 Name:           kernel-srpm-macros
 Version:        1.0
 # when bumping version and resetting release, don't forget to bump version of kernel-rpm-macros as well
-Release:        25%{?dist}
+Release:        27%{?dist}
 Summary:        RPM macros that list arches the full kernel is built on
 # This package only exist in Fedora repositories
 # The license is the standard (MIT) specified in
@@ -94,7 +94,7 @@ cp -p %{sources} .
 mkdir -p %{buildroot}/%{_rpmconfigdir}/macros.d
 install -p -m 0644 -t %{buildroot}/%{_rpmconfigdir}/macros.d macros.kernel-srpm
 %if 0%{?rhel} >= 8
-  sed -i 's/^%%kernel_arches.*/%%kernel_arches x86_64 s390x ppc64le aarch64/' \
+  sed -i 's/^%%kernel_arches.*/%%kernel_arches x86_64 s390x ppc64le aarch64 riscv64/' \
     %{buildroot}/%{_rpmconfigdir}/macros.d/macros.kernel-srpm
 %endif
 
@@ -136,6 +136,14 @@ install -p -m 644 -t "%{buildroot}%{_fileattrsdir}" modalias.attr
 %{rrcdir}/rpmsort
 
 %changelog
+* Wed Nov 05 2025 Eric Chanudet <echanude@redhat.com> - 1.0-27
+- kabi: handle symvers.zst
+  Resolves: RHEL-124727
+
+* Tue Apr 01 2025 Andrea Bolognani <abologna@redhat.com> - 1.0-26
+- Finish adding riscv64 (thanks Zhengyu He)
+  Resolves: RHEL-85853
+
 * Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.0-25
 - Bump release for October 2024 mass rebuild:
   Resolves: RHEL-64018
