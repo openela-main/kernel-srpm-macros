@@ -1,7 +1,7 @@
 Name:           kernel-srpm-macros
 Version:        1.0
 # when bumping version and resetting release, don't forget to bump version of kernel-rpm-macros as well
-Release:        27%{?dist}
+Release:        29%{?dist}
 Summary:        RPM macros that list arches the full kernel is built on
 # This package only exist in Fedora repositories
 # The license is the standard (MIT) specified in
@@ -54,7 +54,7 @@ the full kernel is built on.
 The variable to use is kernel_arches.
 
 %package -n kernel-rpm-macros
-Version: 205
+Version: 206
 Summary: Macros and scripts for building kernel module packages
 # rpmsort is GPL-2.0-or-later
 License:        MIT AND GPL-2.0-or-later
@@ -75,6 +75,10 @@ Requires: %{_bindir}/readelf
 # for find-requires.ksyms
 Requires: %{_sbindir}/modinfo
 Requires: %{_sbindir}/modprobe
+# for brp-kmod-set-exec-bit, brp-kmod-restore-perms, modalias.prov
+# (probably can switch to using "type CMD1 CMD2 >/dev/null" instead,
+# "type" is a shell builtin required by standards).
+Requires: which
 
 %description -n kernel-rpm-macros
 Macros and scripts for building kernel module packages.
@@ -136,17 +140,26 @@ install -p -m 644 -t "%{buildroot}%{_fileattrsdir}" modalias.attr
 %{rrcdir}/rpmsort
 
 %changelog
+* Mon Jul 27 2026 Denys Vlasenko <dvlasenk@redhat.com> - 1.0-29
+- kernel-srpm-macros.spec: kernel-rpm-macros requires "which"
+Resolves: RHEL-216659
+
+* Fri Jul 03 2026 Denys Vlasenko <dvlasenk@redhat.com> - 1.0-28
+- find-requires.ksyms: remove /tmp/{find-requires.ksyms,mod_req}.* temporary files
+- macros.kmp: do not run `rpm -qa`
+Resolves: RHEL-113056
+
 * Wed Nov 05 2025 Eric Chanudet <echanude@redhat.com> - 1.0-27
 - kabi: handle symvers.zst
-  Resolves: RHEL-124727
+Resolves: RHEL-124727
 
 * Tue Apr 01 2025 Andrea Bolognani <abologna@redhat.com> - 1.0-26
 - Finish adding riscv64 (thanks Zhengyu He)
-  Resolves: RHEL-85853
+Resolves: RHEL-85853
 
 * Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.0-25
 - Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
+Resolves: RHEL-64018
 
 * Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1.0-24
 - Bump release for June 2024 mass rebuild
@@ -229,4 +242,3 @@ install -p -m 644 -t "%{buildroot}%{_fileattrsdir}" modalias.attr
 
 * Tue Jul 21 2020 Troy Dawson <tdawson@redhat.com> - 1.0-1
 - Initial build
-
