@@ -1,6 +1,7 @@
 Name:           kernel-srpm-macros
 Version:        1.0
-Release:        14%{?dist}
+# when bumping version and resetting release, don't forget to bump version of kernel-rpm-macros as well
+Release:        16%{?dist}
 Summary:        RPM macros that list arches the full kernel is built on
 # This package only exist in Fedora repositories
 # The license is the standard (MIT) specified in
@@ -53,7 +54,7 @@ the full kernel is built on.
 The variable to use is kernel_arches.
 
 %package -n kernel-rpm-macros
-Version: 185
+Version: 186
 Release: %{release}
 Summary: Macros and scripts for building kernel module packages
 Requires: redhat-rpm-config >= 13
@@ -73,6 +74,10 @@ Requires: %{_bindir}/readelf
 # for find-requires.ksyms
 Requires: %{_sbindir}/modinfo
 Requires: %{_sbindir}/modprobe
+# for brp-kmod-set-exec-bit, brp-kmod-restore-perms, modalias.prov
+# (probably can switch to using "type CMD1 CMD2 >/dev/null" instead,
+# "type" is a shell builtin required by standards).
+Requires: which
 
 %description -n kernel-rpm-macros
 Macros and scripts for building kernel module packages.
@@ -134,6 +139,14 @@ install -p -m 644 -t "%{buildroot}%{_fileattrsdir}" modalias.attr
 %{rrcdir}/find-provides.d/modalias.prov
 
 %changelog
+* Mon Jul 27 2026 Denys Vlasenko <dvlasenk@redhat.com> - 1.0-16
+- kernel-srpm-macros.spec: kernel-rpm-macros requires "which"
+Resolves: RHEL-111238
+
+* Fri Jul 03 2026 Denys Vlasenko <dvlasenk@redhat.com> - 1.0-15
+- find-requires.ksyms: remove /tmp/{find-requires.ksyms,mod_req}.* temporary files
+Resolves: RHEL-87719
+
 * Mon Aug 12 2025 Denys Vlasenko <dvlasenk@redhat.com> - 1.0-14
 - macros.kmp: do not run `rpm -qa`
 Resolves: RHEL-57823
